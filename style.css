@@ -1,98 +1,299 @@
+/* ===== Base ===== */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #f0f4f8;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f4f8 100%);
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     min-height: 100vh;
 }
 
-#scoreboard {
-    margin-top: 10px;
-    margin-bottom: 10px;
-    font-size: 1.1rem;
-    color: #333;
+/* ===== Main Container ===== */
+#main-container {
+    max-width: 520px;
+    margin: 48px auto 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 32px rgba(60,60,120,0.10);
+    padding: 36px 32px 32px 32px;
     display: flex;
-    gap: 30px;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
 }
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #2a2a4a;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+h2 {
+    color: #2a2a4a;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* ===== Game Selector Buttons ===== */
+#game-selector {
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+#game-selector button {
+    padding: 14px 28px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    border: none;
+    background: #e3e7fd;
+    color: #2a2a4a;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(60,60,120,0.10);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+#game-selector button:hover {
+    background: #4a6cf7;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(74,108,247,0.25);
+}
+
+#games {
+    width: 100%;
+}
+
+/* ===== Memory & Number Game Containers ===== */
+#memory-game, #number-game {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Memory Game ===== */
+#scoreboard {
+    margin: 8px 0 14px 0;
+    font-size: 1rem;
+    color: #333;
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
 #timer {
     color: #d32f2f;
     font-weight: bold;
 }
+
 #current-user {
     color: #1976d2;
     font-weight: bold;
 }
 
 #player-input {
-    margin: 20px 0 10px 0;
+    margin: 16px 0 10px 0;
     display: flex;
     gap: 10px;
     align-items: center;
 }
+
 #player-name {
-    padding: 8px;
+    padding: 8px 12px;
     font-size: 1rem;
-    border-radius: 5px;
-    border: 1px solid #bbb;
-}
-#start-game {
-    padding: 8px 18px;
-    font-size: 1rem;
-    border: none;
     border-radius: 6px;
-    background: #43a047;
-    color: #fff;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-#start-game:hover {
-    background: #2e7031;
+    border: 1.5px solid #bbb;
+    outline: none;
+    transition: border 0.2s;
 }
 
-h1 {
-    margin-top: 40px;
-    color: #333;
+#player-name:focus {
+    border-color: #4a6cf7;
 }
+
+#start-game {
+    padding: 10px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #4a6cf7;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(74,108,247,0.18);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+#start-game:hover {
+    background: #2e4dd4;
+    box-shadow: 0 4px 16px rgba(74,108,247,0.28);
+}
+
 #game-board {
     display: grid;
     grid-template-columns: repeat(4, 80px);
     grid-gap: 15px;
-    margin: 40px 0 20px 0;
+    margin: 20px 0;
 }
+
 .card {
     width: 80px;
     height: 80px;
     background: #fff;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2rem;
     cursor: pointer;
     user-select: none;
+    border: 2px solid #e0e0e0;
     transition: background 0.2s, transform 0.2s;
 }
+
 .card.flipped, .card.matched {
     background: #4caf50;
     color: #fff;
+    border-color: #388e3c;
     transform: scale(1.05);
 }
+
 #restart {
     padding: 10px 24px;
     font-size: 1rem;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     background: #2196f3;
     color: #fff;
+    font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 2px 8px rgba(33,150,243,0.18);
     transition: background 0.2s;
+    margin-top: 8px;
 }
+
 #restart:hover {
     background: #1769aa;
+}
+
+/* ===== Number Clicking Game ===== */
+#number-scoreboard {
+    margin: 8px 0 14px 0;
+    font-size: 1rem;
+    color: #333;
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#number-current-user {
+    color: #1976d2;
+    font-weight: bold;
+}
+
+#number-player-input {
+    margin: 16px 0 10px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#number-player-name {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1.5px solid #bbb;
+    outline: none;
+    transition: border 0.2s;
+}
+
+#number-player-name:focus {
+    border-color: #4a6cf7;
+}
+
+#number-timer {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    color: #d32f2f;
+    font-weight: bold;
+    text-align: center;
+}
+
+#start-number-game {
+    padding: 10px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #4a6cf7;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(74,108,247,0.18);
+    transition: background 0.2s, box-shadow 0.2s;
+    margin-bottom: 8px;
+}
+
+#start-number-game:hover {
+    background: #2e4dd4;
+    box-shadow: 0 4px 16px rgba(74,108,247,0.28);
+}
+
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 56px);
+    grid-template-rows: repeat(5, 56px);
+    gap: 10px;
+    margin: 20px 0 12px 0;
+    justify-content: center;
+    background: #f5f7fa;
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(60,60,120,0.08);
+    padding: 16px;
+}
+
+.number-btn {
+    width: 56px;
+    height: 56px;
+    font-size: 1.2em;
+    background: #fff;
+    border: 1.5px solid #bdbdbd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(60,60,120,0.06);
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+.number-btn:hover:not(:disabled) {
+    background: #e3e7fd;
+    border-color: #4a6cf7;
+}
+
+.number-btn.clicked {
+    background: #8bc34a;
+    color: #fff;
+    border-color: #689f38;
+}
+
+.number-btn:disabled:not(.clicked) {
+    background: #eeeeee;
+    color: #aaa;
+    border-color: #ddd;
+    cursor: default;
+}
+
+#result {
+    font-size: 1.3em;
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+    color: #2a2a4a;
 }
